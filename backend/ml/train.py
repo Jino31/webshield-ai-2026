@@ -5,7 +5,7 @@ Default dataset: PhiUSIIL Phishing URL Dataset (UCI) — columns "URL" and "labe
 where label 1 = legitimate and 0 = phishing.
 
 Usage:
-    python train.py                                   # uses ../dataset/PhiUSIIL_Phishing_URL_Dataset.csv
+    python train.py                                   # uses dataset/PhiUSIIL_Phishing_URL_Dataset.csv
     python train.py --data my.csv --url-col url --label-col status --phishing-value phishing
 
 Output: model.joblib (pipeline + metadata) used by app.py
@@ -32,7 +32,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 def parse_args():
     p = argparse.ArgumentParser(description="Train WebShield phishing URL model")
-    p.add_argument("--data", default=os.path.join(HERE, "..", "dataset", "PhiUSIIL_Phishing_URL_Dataset.csv"))
+    p.add_argument("--data", default=os.path.join(HERE, "dataset", "PhiUSIIL_Phishing_URL_Dataset.csv"))
     p.add_argument("--url-col", default="URL")
     p.add_argument("--label-col", default="label")
     p.add_argument("--phishing-value", default="0",

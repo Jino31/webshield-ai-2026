@@ -28,7 +28,7 @@ app.use('/api', require('./routes/auth'));
 app.use('/api', (req, res) => res.status(404).json({ success: false, error: 'Not found' }));
 
 // Outside Vercel, the same server also serves the built website (npm run build, then npm start)
-const DIST = path.join(__dirname, '..', '..', 'dist');
+const DIST = path.join(__dirname, '..', '..', 'frontend', 'dist');
 if (!process.env.VERCEL && fs.existsSync(path.join(DIST, 'index.html'))) {
   app.use(express.static(DIST));
   app.get(/^(?!\/api\/).*/, (req, res) => res.sendFile(path.join(DIST, 'index.html')));
