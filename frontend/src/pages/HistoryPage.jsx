@@ -1,23 +1,48 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import useHistory from '../lib/useHistory.js';
 import { LEVEL_STYLE } from '../components/RiskGauge.jsx';
 import { clearLocalHistory, removeLocalHistory } from '../lib/localHistory.js';
+import { useAuth } from '../context/AuthContext.jsx';
 
 export default function HistoryPage() {
+  const { user, openLogin } = useAuth();
   const { rows: all, local, refresh } = useHistory();
   const [filter, setFilter] = useState('all');
   const rows = useMemo(() => all.filter((r) => filter === 'all' || r.level === filter), [all, filter]);
 
+  // Reload the list as soon as the person signs in
+  useEffect(() => {
+    if (user) refresh();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user]);
+
   const del = (id) => { removeLocalHistory(id); refresh(); };
   const clear = () => { if (window.confirm('Clear all scans saved in this browser?')) { clearLocalHistory(); refresh(); } };
+
+  // Signed-out visitors only see a sign-in prompt, never any history.
+  if (!user) {
+    return (
+      <div className="mx-auto max-w-md pt-10">
+        <div className="card p-8 text-center">
+          <div className="text-4xl" aria-hidden="true">🔒</div>
+          <h1 className="mt-3 text-2xl font-bold text-white">Sign in to see your history</h1>
+          <p className="mt-2 text-slate-400">Your scan history is private. Sign in to view and manage the websites you have checked.</p>
+          <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
+            <button onClick={openLogin} className="btn-primary py-2.5 text-sm">Sign in</button>
+            <Link to="/" className="btn-ghost py-2.5 text-sm">Scan a website</Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-3xl font-bold text-white">Scan history</h1>
-          <p className="mt-2 text-slate-400">Your website scans, saved in this browser and in your account when you are signed in.</p>
+          <p className="mt-2 text-slate-400">Your website scans, saved in this browser and in your account.</p>
         </div>
         {local.length > 0 && <button onClick={clear} className="btn-ghost py-2 text-sm">Clear history</button>}
       </div>
