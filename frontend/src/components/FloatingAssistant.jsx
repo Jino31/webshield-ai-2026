@@ -45,6 +45,7 @@ export default function FloatingAssistant() {
     document.addEventListener('pointerdown', outside);
     return () => { document.removeEventListener('keydown', key); document.removeEventListener('pointerdown', outside); };
   }, [open]);
+  if (pathname.startsWith('/assistant') || pathname.startsWith('/admin')) return null;
 
   return (
     <div ref={box} className="no-print fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3">
