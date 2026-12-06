@@ -11,6 +11,10 @@ app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
 app.use(cors(config.corsOrigins.length ? { origin: config.corsOrigins } : {}));
 app.use(express.json({ limit: '100kb' }));
 
+// Serverless (Vercel) cold start: make sure the database connection attempt has finished before handling a request
+const ready = connectDb();
+app.use(async (req, res, next) => { await ready; next(); });
+
 app.get('/', (req, res) => res.json({ name: 'WebShield AI API', status: 'ok', storage: require('./store').mode() }));
 app.get('/healthz', (req, res) => res.send('ok'));
 
@@ -34,8 +38,10 @@ app.use((err, req, res, next) => {
 
 process.on('unhandledRejection', (e) => console.error('[unhandledRejection]', e));
 
-connectDb().then(() => {
-  app.listen(config.port, () => console.log(`[api] WebShield AI API running on http://localhost:${config.port}`));
-});
+if (!process.env.VERCEL) {
+  ready.then(() => {
+    app.listen(config.port, () => console.log(`[api] WebShield AI API running on http://localhost:${config.port}`));
+  });
+}
 
 module.exports = app;

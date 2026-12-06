@@ -8,7 +8,7 @@ const crypto = require('crypto');
 const mongoose = require('mongoose');
 const { dbReady } = require('./db');
 
-const FILE = process.env.STORE_FILE || path.join(__dirname, '..', 'data', 'store.json');
+const FILE = process.env.STORE_FILE || (process.env.VERCEL ? '/tmp/store.json' : path.join(__dirname, '..', 'data', 'store.json'));
 const CAP = 5000;
 let mem = { scans: [], feedback: [], reports: [], users: [] };
 try { if (fs.existsSync(FILE)) mem = { ...mem, ...JSON.parse(fs.readFileSync(FILE, 'utf8')) }; } catch (e) { console.log('[store] could not read store file:', e.message); }
