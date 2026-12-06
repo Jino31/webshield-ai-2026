@@ -11,7 +11,7 @@ module.exports = {
   geminiApiKey: process.env.GEMINI_API_KEY || '',
   geminiModel: process.env.GEMINI_MODEL || 'gemini-2.5-flash',
   googleClientId: process.env.GOOGLE_CLIENT_ID || '',
-  firebaseProjectId: process.env.FIREBASE_PROJECT_ID || '',
+  firebaseProjectId: process.env.FIREBASE_PROJECT_ID || 'webshield--ai--2026', // public id of the Firebase project; env var overrides
   authSecret: process.env.AUTH_SECRET || '',
   adminEmail: (process.env.ADMIN_EMAIL || '').trim().toLowerCase(),
   adminPassword: process.env.ADMIN_PASSWORD || '',
