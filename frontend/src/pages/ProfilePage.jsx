@@ -41,7 +41,7 @@ export default function ProfilePage() {
             <h1 className="text-2xl font-bold text-white">{user.name}</h1>
             <p className="text-slate-400">{user.email}</p>
             <div className="mt-2 flex flex-wrap justify-center gap-2 sm:justify-start">
-              <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-xs font-medium text-emerald-300">{user.provider === 'google' ? 'Google account' : 'Quick sign-in'}</span>
+              <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-xs font-medium text-emerald-300">{user.provider === 'google' || user.provider === 'firebase' ? 'Google account' : 'Quick sign-in'}</span>
               {joined && <span className="rounded-full bg-white/5 px-2.5 py-0.5 text-xs text-slate-400">Member since {new Date(joined).toLocaleDateString()}</span>}
             </div>
           </div>
