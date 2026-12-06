@@ -9,13 +9,17 @@ export const ChatStyles = () => (
 @keyframes ss-caret{50%{opacity:0}}
 @keyframes ss-slide-in{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
 @keyframes ss-pulse-ring{0%{box-shadow:0 0 0 0 rgba(248,113,113,.5)}100%{box-shadow:0 0 0 12px rgba(248,113,113,0)}}
+@keyframes ss-switch{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ss-switch{animation:ss-switch .3s cubic-bezier(.2,.7,.2,1) both}
 .ss-fade-up{animation:ss-fade-up .5s cubic-bezier(.2,.7,.2,1) both}
 .ss-pop{animation:ss-pop .28s ease-out both}
 .ss-slide-in{animation:ss-slide-in .3s ease-out both}
 .ss-glow{background:radial-gradient(circle,rgba(52,211,153,.55),transparent 65%);animation:ss-glow 3.2s ease-in-out infinite}
 .ss-caret{display:inline-block;width:.45ch;margin-left:1px;border-right:2px solid #34d399;animation:ss-caret 1s steps(1) infinite}
 .ss-rec{animation:ss-pulse-ring 1.2s ease-out infinite}
-@media (prefers-reduced-motion:reduce){.ss-fade-up,.ss-pop,.ss-slide-in,.ss-glow,.ss-caret,.ss-rec{animation:none!important}}
+.ss-noscroll{scrollbar-width:none;-ms-overflow-style:none}
+.ss-noscroll::-webkit-scrollbar{display:none;width:0;height:0}
+@media (prefers-reduced-motion:reduce){.ss-switch,.ss-fade-up,.ss-pop,.ss-slide-in,.ss-glow,.ss-caret,.ss-rec{animation:none!important}}
 `}</style>
 );
 
@@ -159,13 +163,14 @@ function ScanCard({ card }) {
 function Bubble({ m, canRegen, onRegen }) {
   const mine = m.role === 'user';
   const text = txt(m.text);
+  const [fresh] = useState(() => !!m.ts && Date.now() - m.ts < 2500);
   const [copied, setCopied] = useState(false);
   const [mode, setMode] = useState(() => (!mine && m.animate && !revealed.has(m.id) ? 'anim' : 'static'));
   const copy = async () => { try { await navigator.clipboard.writeText(text); setCopied(true); setTimeout(() => setCopied(false), 1500); } catch { /* ignore */ } };
   const title = m.ts ? new Date(m.ts).toLocaleString() : undefined;
 
   return (
-    <div className={`ss-pop flex gap-2.5 ${mine ? 'justify-end' : 'justify-start'}`}>
+    <div className={`${fresh ? 'ss-pop ' : ''}flex gap-2.5 ${mine ? 'justify-end' : 'justify-start'}`}>
       {!mine && <Avatar />}
       <div className="min-w-0 max-w-[85%]">
         <div
@@ -224,7 +229,7 @@ export default function ChatView({ chat, compact = false, topics }) {
     const ro = new ResizeObserver(() => { if (stick.current) toBottom(); });
     ro.observe(el);
     return () => ro.disconnect();
-  }, [toBottom]);
+  }, [toBottom, activeId]);
   useLayoutEffect(() => { stick.current = true; toBottom(); }, [activeId, toBottom]);
   useEffect(() => { if (messages[messages.length - 1]?.role === 'user') { stick.current = true; toBottom(true); } }, [messages, toBottom]);
 
@@ -264,22 +269,22 @@ export default function ChatView({ chat, compact = false, topics }) {
         </div>
       )}
 
-      <div ref={list} onScroll={onScroll} className={`flex-1 overflow-y-auto p-4 ${compact ? 'no-scrollbar' : ''}`}>
-        <div ref={inner} className="space-y-4">
+      <div ref={list} onScroll={onScroll} className="ss-noscroll flex flex-1 flex-col overflow-y-auto p-4">
+        <div key={activeId || 'chat'} ref={inner} className={`ss-switch mx-auto w-full space-y-4 ${compact ? '' : 'max-w-3xl'} ${hero ? 'my-auto' : ''}`}>
           {hero && (
-            <div className="ss-fade-up mx-auto flex max-w-2xl flex-col items-center py-4 text-center sm:py-8">
-              <div className="relative grid h-20 w-20 place-items-center">
+            <div className="ss-fade-up mx-auto flex max-w-2xl flex-col items-center text-center">
+              <div className="relative grid h-16 w-16 place-items-center">
                 <span className="ss-glow absolute inset-0 rounded-full" />
-                <span className="relative grid h-16 w-16 place-items-center rounded-full bg-gradient-to-br from-emerald-400/25 to-sky-400/15 ring-1 ring-emerald-400/50"><img src="/shield.svg" alt="" className="h-9 w-9" /></span>
+                <span className="relative grid h-12 w-12 place-items-center rounded-full bg-gradient-to-br from-emerald-400/25 to-sky-400/15 ring-1 ring-emerald-400/50"><img src="/shield.svg" alt="" className="h-7 w-7" /></span>
               </div>
-              <h2 className="mt-4 text-2xl font-bold text-white">How can I keep you safe today?</h2>
-              <p className="mt-2 max-w-md text-sm text-slate-400">Paste a link and I'll scan it, describe a suspicious message, or ask how WebShield works.</p>
-              <div className="mt-6 grid w-full gap-2.5 text-left sm:grid-cols-2">
+              <h2 className="mt-3 text-xl font-bold text-white sm:text-2xl">How can I keep you safe today?</h2>
+              <p className="mt-1.5 max-w-md text-sm text-slate-400">Paste a link and I'll scan it, describe a suspicious message, or ask how WebShield works.</p>
+              <div className="mt-5 grid w-full gap-2.5 sm:grid-cols-2">
                 {topicList.map(([icon, title, q], i) => (
                   <button key={title} onClick={() => send(q)} style={{ animationDelay: `${120 + i * 70}ms` }}
-                    className="ss-fade-up group flex items-start gap-3 rounded-xl border border-line bg-white/[0.03] p-3.5 transition hover:-translate-y-0.5 hover:border-emerald-400/50 hover:bg-emerald-400/10">
+                    className="ss-fade-up group flex items-center gap-3 rounded-xl border border-line bg-white/[0.03] p-3 text-left transition hover:-translate-y-0.5 hover:border-emerald-400/50 hover:bg-emerald-400/10">
                     <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-emerald-400/10 text-lg">{icon}</span>
-                    <span className="min-w-0"><span className="block text-sm font-semibold text-white">{title}</span><span className="mt-0.5 line-clamp-2 block text-xs text-slate-400">{q}</span></span>
+                    <span className="min-w-0 flex-1"><span className="block text-sm font-semibold text-white">{title}</span><span className="mt-0.5 block truncate text-xs text-slate-400">{q}</span></span>
                   </button>
                 ))}
               </div>
@@ -324,7 +329,7 @@ export default function ChatView({ chat, compact = false, topics }) {
       )}
 
       {emergency && !dismissed.has(activeId) && (
-        <div className="ss-pop mx-3 mb-2 rounded-xl border border-red-500/40 bg-red-500/10 p-3 text-sm">
+        <div className="ss-pop mx-auto mb-2 w-[calc(100%-1.5rem)] max-w-3xl rounded-xl border border-red-500/40 bg-red-500/10 p-3 text-sm">
           <div className="flex items-start justify-between gap-3">
             <p className="font-semibold text-red-300"><span className="ss-rec mr-2 inline-block h-2.5 w-2.5 rounded-full bg-red-400 align-middle" />If money is already gone, act within the hour</p>
             <button onClick={() => setDismissed((s) => new Set(s).add(activeId))} aria-label="Dismiss" className="text-slate-400 hover:text-white">✕</button>
@@ -348,12 +353,13 @@ export default function ChatView({ chat, compact = false, topics }) {
           <p className="mt-2 text-center text-[10px] text-slate-500">AI can make mistakes. Verify before sharing personal or payment details.</p>
         </form>
       ) : (
-        <form onSubmit={submit} className="border-t border-line p-3">
+        <form onSubmit={submit} className="px-3 pb-3 pt-2">
+          <div className="mx-auto max-w-3xl">
           {hasLink && !sending && <p className="ss-pop mb-2 px-1 text-xs text-emerald-300">🔍 Link detected. I'll scan it when you send.</p>}
           <div className="flex items-end gap-2 rounded-2xl border border-line bg-ink p-1.5 transition focus-within:border-emerald-400/60 focus-within:ring-2 focus-within:ring-emerald-400/20">
             <textarea ref={inputRef} rows={1} value={input} onChange={(e) => setInput(e.target.value)} onKeyDown={onKey} maxLength={2000}
               placeholder={listening ? 'Listening…' : 'Ask anything or paste a link…'} aria-label="Message"
-              className="max-h-40 min-h-[2.5rem] flex-1 resize-none bg-transparent px-3 py-2 text-sm text-slate-100 outline-none placeholder:text-slate-500" />
+              className="ss-noscroll max-h-40 min-h-[2.5rem] flex-1 resize-none bg-transparent px-3 py-2 text-sm text-slate-100 outline-none placeholder:text-slate-500" />
             {SR && (
               <button type="button" onClick={toggleMic} aria-label={listening ? 'Stop voice input' : 'Start voice input'} aria-pressed={listening}
                 className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl text-slate-300 transition hover:bg-white/5 ${listening ? 'ss-rec bg-red-500/15 text-red-300' : ''}`}>
@@ -366,9 +372,7 @@ export default function ChatView({ chat, compact = false, topics }) {
                 <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
               </button>}
           </div>
-          <div className="mt-1.5 flex justify-between px-1 text-[10px] text-slate-500">
-            <span>Enter to send · Shift+Enter for a new line</span>
-            {input.length > 1500 && <span className={input.length > 1900 ? 'text-amber-400' : ''}>{input.length}/2000</span>}
+          {input.length > 1500 && <p className={`mt-1.5 px-1 text-right text-[10px] ${input.length > 1900 ? 'text-amber-400' : 'text-slate-500'}`}>{input.length}/2000</p>}
           </div>
         </form>
       )}
