@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WebShield AI — Check if a website is fake or unsafe</title>
+    <meta name="description" content="Paste any link and WebShield AI checks it with an AI model, threat databases, SSL, domain age and live page analysis to tell you if it's a scam." />
+    <meta property="og:title" content="WebShield AI — Is this website safe?" />
+    <meta property="og:description" content="Free deep scan for fake, phishing and scam websites." />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#0b1220" />
+    <!-- Apply saved theme before the page paints (prevents a flash of the wrong theme) -->
+    <script>
+      (function () {
+        var t = 'system';
+        try { t = (JSON.parse(localStorage.getItem('ws:settings')) || {}).theme || 'system'; } catch (e) {}
+        if (t === 'system') t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', t);
+        var st = {};
+        try { st = JSON.parse(localStorage.getItem('ws:settings')) || {}; } catch (e) {}
+        document.documentElement.setAttribute('data-font', st.fontFamily || 'default');
+        document.documentElement.setAttribute('data-size', st.fontSize || 'medium');
+        document.documentElement.setAttribute('data-motion', st.reduceMotion ? 'reduce' : 'full');
+      })();
+    </script>
+    <link rel="icon" href="/shield.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

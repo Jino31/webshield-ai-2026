@@ -1,0 +1,267 @@
+@import "tailwindcss";
+
+/*
+  THEMING
+  Components use normal Tailwind classes (bg-panel, text-white, text-slate-400, text-red-300 …).
+  Each of those colours points to a CSS variable below, and the variables change when
+  <html data-theme="light"> is set — so every page switches theme with zero per-page code.
+*/
+@theme inline {
+  --font-sans: var(--ws-font);
+
+  --color-ink: var(--ws-ink);          /* page background / inputs */
+  --color-panel: var(--ws-panel);      /* cards */
+  --color-line: var(--ws-line);        /* borders */
+  --color-on-accent: #0b1220;          /* text on green buttons (same in both themes) */
+
+  --color-white: var(--ws-heading);    /* headings */
+  --color-slate-100: var(--ws-slate-100);
+  --color-slate-200: var(--ws-slate-200);
+  --color-slate-300: var(--ws-slate-300);
+  --color-slate-400: var(--ws-slate-400);
+  --color-slate-500: var(--ws-slate-500);
+  --color-slate-600: var(--ws-slate-600);
+
+  --color-emerald-300: var(--ws-emerald-300);
+  --color-emerald-400: var(--ws-emerald-400);
+  --color-red-300: var(--ws-red-300);
+  --color-red-400: var(--ws-red-400);
+  --color-amber-300: var(--ws-amber-300);
+  --color-amber-400: var(--ws-amber-400);
+}
+
+:root {
+  --ws-font: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ws-ink: #0b1220;
+  --ws-panel: #111a2e;
+  --ws-line: #1f2a44;
+  --ws-heading: #ffffff;
+  --ws-slate-100: #f1f5f9;
+  --ws-slate-200: #e2e8f0;
+  --ws-slate-300: #cbd5e1;
+  --ws-slate-400: #94a3b8;
+  --ws-slate-500: #64748b;
+  --ws-slate-600: #475569;
+  --ws-emerald-300: #6ee7b7;
+  --ws-emerald-400: #34d399;
+  --ws-red-300: #fca5a5;
+  --ws-red-400: #f87171;
+  --ws-amber-300: #fcd34d;
+  --ws-amber-400: #fbbf24;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --ws-ink: #f4f6fb;
+  --ws-panel: #ffffff;
+  --ws-line: #e2e8f0;
+  --ws-heading: #0f172a;
+  --ws-slate-100: #0f172a;
+  --ws-slate-200: #1e293b;
+  --ws-slate-300: #334155;
+  --ws-slate-400: #475569;
+  --ws-slate-500: #64748b;
+  --ws-slate-600: #94a3b8;
+  --ws-emerald-300: #047857;
+  --ws-emerald-400: #059669;
+  --ws-red-300: #b91c1c;
+  --ws-red-400: #dc2626;
+  --ws-amber-300: #b45309;
+  --ws-amber-400: #d97706;
+}
+
+/* ───────── Font + text size (Settings → Text & font). Applies to every page. ───────── */
+:root[data-font="serif"]    { --ws-font: Georgia, "Times New Roman", "Noto Serif", serif; }
+:root[data-font="mono"]     { --ws-font: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, "Liberation Mono", monospace; }
+:root[data-font="readable"] { --ws-font: Verdana, Tahoma, "DejaVu Sans", sans-serif; }
+:root[data-font="rounded"]  { --ws-font: ui-rounded, "Nunito", "Quicksand", "Trebuchet MS", "Segoe UI", sans-serif; }
+html, body, button, input, textarea, select { font-family: var(--ws-font); }
+html[data-font="readable"] body { letter-spacing: 0.02em; word-spacing: 0.06em; line-height: 1.7; }
+html[data-size="small"]  { font-size: 87.5%; }
+html[data-size="medium"] { font-size: 100%; }
+html[data-size="large"]  { font-size: 112.5%; }
+html[data-size="xlarge"] { font-size: 125%; }
+html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-motion="reduce"] *::after {
+  animation-duration: 0.001ms !important; animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important; scroll-behavior: auto !important;
+}
+@media print { .no-print { display: none !important; } }
+
+@layer base {
+  body {
+    @apply min-h-screen bg-ink text-slate-200 antialiased;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+}
+
+@utility card {
+  @apply rounded-2xl border border-line bg-panel;
+}
+@utility input {
+  @apply w-full rounded-xl border border-line bg-ink px-4 py-3 text-slate-100 outline-none placeholder:text-slate-500 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/30;
+}
+@utility btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-5 py-3 font-semibold text-on-accent transition hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-ghost {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl border border-line px-5 py-3 font-semibold text-slate-300 transition hover:bg-white/5 disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility label {
+  @apply mb-1.5 block text-sm font-medium text-slate-300;
+}
+@utility icon-btn {
+  @apply flex h-9 w-9 items-center justify-center rounded-lg border border-line text-slate-300 transition hover:bg-white/5 hover:text-white;
+}
+
+/* ───────── Premium navbar ───────── */
+.nav-glass {
+  background: color-mix(in srgb, var(--ws-ink) 70%, transparent);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+}
+.nav-glass-scrolled {
+  background: color-mix(in srgb, var(--ws-ink) 82%, transparent);
+  box-shadow: 0 10px 30px -12px rgb(0 0 0 / 0.35);
+}
+:root[data-theme="light"] .nav-glass-scrolled { box-shadow: 0 10px 30px -14px rgb(15 23 42 / 0.18); }
+
+.nav-glow-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--ws-line) 15%, #10b981 50%, var(--ws-line) 85%, transparent);
+  background-size: 200% 100%;
+  animation: nav-shimmer 8s linear infinite;
+}
+@keyframes nav-shimmer { from { background-position: 200% 0; } to { background-position: 0 0; } }
+
+.nav-pill {
+  background: linear-gradient(135deg, rgb(16 185 129 / 0.22), rgb(6 182 212 / 0.18));
+  box-shadow: inset 0 0 0 1px rgb(16 185 129 / 0.35), 0 0 18px -4px rgb(16 185 129 / 0.45);
+  transition: left 0.35s cubic-bezier(0.22, 1, 0.36, 1), width 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s;
+}
+
+.nav-gradient-text {
+  background: linear-gradient(90deg, #34d399, #22d3ee, #34d399);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: nav-shimmer 6s linear infinite;
+}
+
+.nav-icon:hover { box-shadow: 0 0 14px -3px rgb(16 185 129 / 0.5); border-color: rgb(16 185 129 / 0.5); }
+
+.nav-spin-in { display: flex; animation: nav-spin 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes nav-spin { from { transform: rotate(-90deg) scale(0.4); opacity: 0; } to { transform: none; opacity: 1; } }
+
+.nav-cta {
+  align-items: center;
+  border-radius: 9999px;
+  padding: 0.45rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #0b1220;
+  background: linear-gradient(135deg, #34d399, #22d3ee);
+  box-shadow: 0 6px 20px -6px rgb(16 185 129 / 0.6);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.nav-cta:hover { transform: translateY(-1px); box-shadow: 0 10px 26px -6px rgb(16 185 129 / 0.75); }
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-glow-line, .nav-gradient-text, .nav-spin-in { animation: none; }
+  .nav-pill { transition: none; }
+}
+
+/* ───────── Animated page background (see AnimatedBackground.jsx) ───────── */
+:root { --ws-grid: rgb(148 163 184 / 0.07); --ws-blob-o: 0.22; --ws-dot: rgb(52 211 153 / 0.55); }
+:root[data-theme="light"] { --ws-grid: rgb(15 23 42 / 0.06); --ws-blob-o: 0.3; --ws-dot: rgb(5 150 105 / 0.45); }
+
+.ws-bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.ws-grid {
+  position: absolute; inset: -56px;
+  background-image: linear-gradient(var(--ws-grid) 1px, transparent 1px), linear-gradient(90deg, var(--ws-grid) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 25%, transparent 80%);
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 25%, transparent 80%);
+  animation: ws-grid-move 24s linear infinite;
+}
+.ws-blob { position: absolute; border-radius: 9999px; filter: blur(90px); opacity: var(--ws-blob-o); will-change: transform; }
+.ws-blob-1 { width: 520px; height: 520px; left: -140px; top: -120px; background: #10b981; animation: ws-drift-1 26s ease-in-out infinite alternate; }
+.ws-blob-2 { width: 460px; height: 460px; right: -120px; top: 18%; background: #06b6d4; animation: ws-drift-2 30s ease-in-out infinite alternate; }
+.ws-blob-3 { width: 420px; height: 420px; left: 30%; bottom: -160px; background: #3b82f6; animation: ws-drift-3 34s ease-in-out infinite alternate; }
+.ws-beam {
+  position: absolute; left: 0; right: 0; height: 140px; top: -140px;
+  background: linear-gradient(180deg, transparent, rgb(16 185 129 / 0.10), transparent);
+  animation: ws-beam 14s linear infinite;
+}
+.ws-dot { position: absolute; bottom: -12px; border-radius: 9999px; background: var(--ws-dot); animation: ws-float linear infinite; }
+
+@keyframes ws-grid-move { from { transform: translateY(0); } to { transform: translateY(56px); } }
+@keyframes ws-drift-1 { from { transform: translate(0, 0) scale(1); } to { transform: translate(180px, 140px) scale(1.2); } }
+@keyframes ws-drift-2 { from { transform: translate(0, 0) scale(1.1); } to { transform: translate(-200px, 120px) scale(0.9); } }
+@keyframes ws-drift-3 { from { transform: translate(0, 0) scale(1); } to { transform: translate(-160px, -120px) scale(1.25); } }
+@keyframes ws-beam { from { transform: translateY(0); } to { transform: translateY(calc(100vh + 280px)); } }
+@keyframes ws-float { 0% { transform: translateY(0); opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { transform: translateY(-110vh); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) { .ws-grid, .ws-blob, .ws-beam, .ws-dot { animation: none; } .ws-dot, .ws-beam { display: none; } }
+html[data-motion="reduce"] .ws-dot, html[data-motion="reduce"] .ws-beam { display: none; }
+@media print { .ws-bg { display: none; } }
+
+/* ---- v3: network background, scan radar, navbar/menu/footer polish ---- */
+.ws-aurora { position: absolute; inset: 0; background:
+  radial-gradient(60rem 30rem at 15% -10%, rgb(16 185 129 / 0.16), transparent 60%),
+  radial-gradient(50rem 30rem at 90% 0%, rgb(56 189 248 / 0.12), transparent 60%); }
+:root[data-theme="light"] .ws-aurora { background:
+  radial-gradient(60rem 30rem at 15% -10%, rgb(16 185 129 / 0.14), transparent 60%),
+  radial-gradient(50rem 30rem at 90% 0%, rgb(56 189 248 / 0.12), transparent 60%); }
+.ws-bg canvas { position: absolute; inset: 0; }
+
+.radar { position: relative; width: 168px; height: 168px; margin: 0 auto; border-radius: 9999px;
+  border: 1px solid rgb(52 211 153 / 0.45); background:
+  radial-gradient(circle, rgb(52 211 153 / 0.10) 0, transparent 70%),
+  repeating-radial-gradient(circle, transparent 0 27px, rgb(52 211 153 / 0.22) 27px 28px); overflow: hidden; }
+.radar::before { content: ""; position: absolute; inset: 0; border-radius: 9999px;
+  background: conic-gradient(from 0deg, rgb(52 211 153 / 0.55), transparent 28%); animation: radar-spin 2s linear infinite; }
+.radar::after { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: rgb(52 211 153 / 0.25); box-shadow: -84px 84px 0 0 transparent; }
+.radar-ping { position: absolute; width: 8px; height: 8px; border-radius: 9999px; background: #34d399; box-shadow: 0 0 10px #34d399; animation: radar-ping 2s ease-in-out infinite; }
+@keyframes radar-spin { to { transform: rotate(360deg); } }
+@keyframes radar-ping { 0%,100% { opacity: 0; transform: scale(.4); } 40% { opacity: 1; transform: scale(1); } }
+.scan-line { position: absolute; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, transparent, #34d399, transparent); box-shadow: 0 0 14px #34d399; animation: scan-line 1.8s ease-in-out infinite; }
+@keyframes scan-line { 0%,100% { top: 0; } 50% { top: calc(100% - 3px); } }
+html[data-motion="reduce"] .radar::before, html[data-motion="reduce"] .radar-ping, html[data-motion="reduce"] .scan-line { animation: none; }
+
+.menu-pop { animation: menu-in .16s ease-out; transform-origin: top left; }
+@keyframes menu-in { from { opacity: 0; transform: translateY(-6px) scale(.97); } to { opacity: 1; transform: none; } }
+.menu-item { display: flex; align-items: center; gap: .65rem; border-radius: .75rem; padding: .55rem .7rem; font-size: .875rem; color: rgb(203 213 225); transition: background .15s, color .15s; }
+.menu-item:hover { background: rgb(52 211 153 / 0.10); color: #fff; }
+.menu-item[aria-current="page"] { background: rgb(52 211 153 / 0.14); color: rgb(52 211 153); }
+.menu-ico { display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: .6rem; background: rgb(148 163 184 / 0.12); font-size: .95rem; }
+:root[data-theme="light"] .menu-item { color: rgb(51 65 85); }
+:root[data-theme="light"] .menu-item:hover { color: #0f172a; }
+.foot-link { color: rgb(148 163 184); font-size: .875rem; transition: color .15s, padding .15s; }
+.foot-link:hover { color: rgb(52 211 153); padding-left: 3px; }
+
+@media print { header, footer, form { display: none !important; } }
+
+.menu-scroll { max-height: min(70vh, 26rem); scrollbar-width: none; -ms-overflow-style: none; }
+.menu-scroll::-webkit-scrollbar { display: none; }
+.menu-scroll .menu-item { padding: .4rem .55rem; font-size: .8125rem; }
+.menu-scroll .menu-ico { width: 1.6rem; height: 1.6rem; font-size: .85rem; }
+.nav-scroll { scrollbar-width: none; } .nav-scroll::-webkit-scrollbar { display: none; }
+.page-in { animation: page-in .35s ease-out; }
+@keyframes page-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+html[data-motion="reduce"] .page-in { animation: none; }
+
+.typing-dot { animation: typing 1s ease-in-out infinite; }
+@keyframes typing { 0%,60%,100% { transform: translateY(0); opacity: .4; } 30% { transform: translateY(-4px); opacity: 1; } }
+.fab-ring { border: 2px solid rgb(52 211 153 / .6); animation: fab-ring 2.4s ease-out infinite; }
+@keyframes fab-ring { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(1.7); opacity: 0; } }
+html[data-motion="reduce"] .typing-dot, html[data-motion="reduce"] .fab-ring { animation: none; }
+.live-dot { animation: live 1.6s ease-in-out infinite; }
+@keyframes live { 0%,100% { box-shadow: 0 0 0 0 rgb(52 211 153 / .6); } 50% { box-shadow: 0 0 0 6px rgb(52 211 153 / 0); } }
+.menu-item[aria-current="page"] { background: rgb(52 211 153 / 0.14); color: rgb(52 211 153); }
+html[data-motion="reduce"] .live-dot { animation: none; }

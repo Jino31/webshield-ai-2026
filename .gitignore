@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env
+.env.local
+*.joblib
+__pycache__/
+backend/data/store.json
+backend/data/store.json.tmp
+.DS_Store

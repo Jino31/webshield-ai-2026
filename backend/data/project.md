@@ -1,0 +1,16 @@
+WebShield AI project facts (use these to answer questions about the website itself):
+- WebShield AI checks whether a website or link is fake, phishing or unsafe. You paste a link on the Home page and get a 0-100 risk score, a verdict (Safe / Suspicious / Dangerous, or "Not verified" if the page could not be opened), every reason in plain words, and a downloadable report.
+- 9 checks run together: AI model (TF-IDF + URL features, Logistic Regression, trained on the PhiUSIIL dataset of about 235,000 URLs), threat databases (Google Safe Browsing and VirusTotal), SSL certificate, domain age (RDAP), brand impersonation, URL tricks, live page analysis, redirect chain, and community scam reports.
+- Each scan also builds a Website profile: what kind of site it is (shopping, banking, piracy, gambling, etc.), what it asks for (passwords, OTP, card, ID), where forms send data, server IP, HTTPS, technologies, trackers, cookies and external domains.
+- Pages: Home (scanner), Report a scam, Ask ShieldSense (this assistant), Scan history, Feedback, Settings, Profile (after sign-in) and a private Admin dashboard.
+- ShieldSense (the assistant) answers online-safety questions, explains scan results, and scans any link pasted into the chat. With a Gemini API key it answers any question; without one it uses the built-in knowledge base.
+- Sign-in: Google sign-in (or a quick name+email sign-in if Google is not set up). The site asks politely to sign in after every 3 scans and the user can skip. Signed-in users get their scan history saved to their account and a Profile page.
+- Scan history is kept in the user's browser (and on the server for signed-in users). It can be cleared from the History page.
+- Settings: theme (light/dark/auto), font, text size, reduce motion, show technical details, share scan results with ShieldSense. They are saved in the browser.
+- Report a scam: users submit a suspicious link with category and proof; admins verify reports. Only verified reports add to a site's risk score.
+- Feedback: users send ideas, bug reports, wrong-result reports or praise with a 1-5 rating; admins read them in the Admin dashboard.
+- Admin dashboard (/admin, private): live overview of scans, users, feedback and reports, charts, scan log, feedback inbox, scam-report moderation, user list, system status and CSV export. It needs the admin email and password set on the server.
+- Tech: React + Vite + Tailwind frontend (Vercel), Node.js + Express backend (Render), optional MongoDB, optional Python FastAPI ML service.
+- Privacy: WebShield never asks for passwords of other sites. Scans send only the link to the server. Never type real passwords, OTPs or card numbers into any scanner or chatbot.
+- Limits: no tool is 100% accurate. A "Safe" result means no warning signs were found, not a guarantee. New scam sites can look clean for a few hours.
+- Emergency: if money was lost to a scam, call 1930 (National Cyber Crime Helpline) and report at cybercrime.gov.in right away.

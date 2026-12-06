@@ -1,0 +1,30 @@
+{
+  "about": "WebShield AI checks whether a website is fake, unsafe or a scam. It combines an AI model trained on 235,000+ URLs, Google Safe Browsing and VirusTotal threat databases, SSL and domain-age checks, live page analysis and verified user reports into one risk score from 0 to 100.",
+  "risk_levels": {
+    "low (0-34)": "No major warning signs. Still double-check the address before entering sensitive information.",
+    "medium (35-69)": "Some warning signs. Do not enter passwords or payment details unless you are sure the site is official.",
+    "high (70-100)": "Strong signs of a scam or phishing site. Do not use it."
+  },
+  "common_scams_india": [
+    "Fake KYC update messages pretending to be banks (SBI, HDFC, ICICI) asking you to click a link and enter details",
+    "Fake electricity bill disconnection SMS asking you to call a number or pay through a link",
+    "Fake delivery messages (India Post, courier) asking for a small 're-delivery fee'",
+    "Part-time job / 'like YouTube videos' scams that later ask for an investment",
+    "Fake shopping sites with huge discounts that never deliver",
+    "UPI collect-request scams: you never need to enter your UPI PIN to RECEIVE money",
+    "Fake customer-care numbers found through search results"
+  ],
+  "warning_signs": [
+    "Misspelled brand names (paypa1, amaz0n, sbi-kyc-update)",
+    "Very new domains (registered in the last few weeks)",
+    "Urgency: 'your account will be blocked in 24 hours'",
+    "Asking for OTP, UPI PIN, CVV or passwords",
+    "Unusual domain endings like .xyz, .top, .tk for well-known brands"
+  ],
+  "if_scammed": [
+    "Call the national cyber-crime helpline 1930 immediately — fast reporting can freeze the money",
+    "Report at https://cybercrime.gov.in",
+    "Call your bank to block your card / UPI and change your passwords",
+    "Keep screenshots of messages, transaction IDs and the website address"
+  ]
+}

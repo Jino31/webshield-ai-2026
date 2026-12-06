@@ -1,0 +1,33 @@
+# Render Blueprint: backend API (Node). Deploy the frontend to Vercel separately (see DEPLOY.md).
+services:
+  - type: web
+    name: webshield-api
+    runtime: node
+    rootDir: backend
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: AUTH_SECRET
+        generateValue: true
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: CORS_ORIGINS        # your Vercel address, e.g. https://webshield-ai.vercel.app
+        sync: false
+      - key: MONGO_URI           # MongoDB Atlas connection string (recommended for permanent data)
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GOOGLE_SAFE_BROWSING_KEY
+        sync: false
+      - key: VIRUSTOTAL_API_KEY
+        sync: false
+      - key: ML_API_URL          # optional: your deployed ml/ service
+        sync: false

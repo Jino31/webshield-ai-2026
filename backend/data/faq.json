@@ -1,0 +1,1016 @@
+[
+ {
+  "q": "How do I know if a website is fake?",
+  "keywords": [
+   "fake",
+   "website",
+   "identify",
+   "spot",
+   "check",
+   "legit",
+   "genuine",
+   "real"
+  ],
+  "a": "Check the address letter by letter (paypa1, amaz0n, sbi-kyc-update), look for urgent wording, no contact details, prices that are too good to be true, and a login form on a page you reached from a message. Paste the link into WebShield to run 9 checks, or type the official address yourself instead of clicking."
+ },
+ {
+  "q": "Does the padlock or HTTPS mean a website is safe?",
+  "keywords": [
+   "https",
+   "padlock",
+   "lock",
+   "ssl",
+   "secure",
+   "safe",
+   "certificate"
+  ],
+  "a": "No. HTTPS only means the connection is encrypted, not that the owner is honest. Many phishing sites have valid certificates, so always check the domain name too."
+ },
+ {
+  "q": "I got an SMS saying my KYC has expired. Is it a scam?",
+  "keywords": [
+   "kyc",
+   "expired",
+   "update",
+   "bank",
+   "sms",
+   "message",
+   "blocked",
+   "account"
+  ],
+  "a": "Almost certainly yes. Banks do not ask you to update KYC through a link in an SMS or WhatsApp. Do not click it. Open your bank's official app or visit the branch instead. Paste the link here if you want me to scan it."
+ },
+ {
+  "q": "I paid on a fake website. What should I do?",
+  "keywords": [
+   "paid",
+   "money",
+   "lost",
+   "fraud",
+   "scammed",
+   "cheated",
+   "payment",
+   "fake",
+   "site",
+   "refund"
+  ],
+  "a": "Act fast: 1) call your bank and block the card or UPI, 2) call the cyber-crime helpline 1930 immediately, 3) file a complaint at cybercrime.gov.in with screenshots, links and transaction IDs, 4) change passwords if you entered any. Reporting within the first hour gives the best chance of freezing the money."
+ },
+ {
+  "q": "I clicked a phishing link. What now?",
+  "keywords": [
+   "clicked",
+   "opened",
+   "link",
+   "phishing",
+   "what",
+   "now",
+   "entered",
+   "details",
+   "already"
+  ],
+  "a": "Close the page, do not download anything, and change the password of any account you may have typed in (and anywhere you reuse it). Turn on two-factor authentication, check your bank and UPI for unknown activity, and call 1930 if money is involved."
+ },
+ {
+  "q": "Is it safe to enter my UPI PIN to receive money?",
+  "keywords": [
+   "upi",
+   "pin",
+   "receive",
+   "money",
+   "collect",
+   "request",
+   "refund",
+   "qr"
+  ],
+  "a": "No. You never enter a UPI PIN to receive money. A PIN is only needed to send money. If someone asks you to scan a QR code or approve a request to get a refund, it is a scam."
+ },
+ {
+  "q": "Someone asked for my OTP. What should I do?",
+  "keywords": [
+   "otp",
+   "share",
+   "asked",
+   "call",
+   "bank",
+   "password",
+   "pin",
+   "cvv"
+  ],
+  "a": "Never share an OTP, PIN, CVV or password with anyone, including people claiming to be from your bank, police or a delivery company. End the call and contact the bank using the number on your card."
+ },
+ {
+  "q": "How do I report cyber fraud in India?",
+  "keywords": [
+   "report",
+   "cyber",
+   "crime",
+   "india",
+   "1930",
+   "cybercrime.gov.in",
+   "complaint",
+   "police"
+  ],
+  "a": "Call the National Cyber Crime Helpline 1930 and file a complaint at cybercrime.gov.in. Keep screenshots, the link, phone numbers and transaction IDs ready. Also tell your bank straight away."
+ },
+ {
+  "q": "What is phishing?",
+  "keywords": [
+   "phishing",
+   "what",
+   "is",
+   "meaning",
+   "definition"
+  ],
+  "a": "Phishing is when scammers pretend to be a trusted company or person to trick you into giving passwords, OTPs or payments, usually through a fake link in an SMS, email or WhatsApp message."
+ },
+ {
+  "q": "What is smishing and vishing?",
+  "keywords": [
+   "smishing",
+   "vishing",
+   "sms",
+   "call",
+   "voice",
+   "phishing"
+  ],
+  "a": "Smishing is phishing by SMS or WhatsApp; vishing is phishing by phone call. Both pressure you to act quickly. Hang up or ignore the message and contact the company through its official app or website."
+ },
+ {
+  "q": "How do fake shopping sites work?",
+  "keywords": [
+   "fake",
+   "shopping",
+   "store",
+   "ecommerce",
+   "discount",
+   "sale",
+   "deal",
+   "online",
+   "shopping",
+   "scam"
+  ],
+  "a": "They copy a real store, advertise huge discounts (often on Instagram or Facebook ads), take payment and never deliver. Check domain age, reviews outside the site, contact details and whether cash on delivery is offered. Scan the link first."
+ },
+ {
+  "q": "What are job and part-time work scams?",
+  "keywords": [
+   "job",
+   "scam",
+   "part",
+   "time",
+   "work",
+   "from",
+   "home",
+   "like",
+   "videos",
+   "task",
+   "earn",
+   "telegram"
+  ],
+  "a": "Scammers offer easy money for liking videos or doing tasks, pay a small amount first, then ask you to 'invest' to unlock more and disappear. Real employers never ask you to pay to get paid or work."
+ },
+ {
+  "q": "How do investment and crypto scams work?",
+  "keywords": [
+   "investment",
+   "crypto",
+   "trading",
+   "stock",
+   "scam",
+   "returns",
+   "guaranteed",
+   "profit",
+   "app"
+  ],
+  "a": "They promise guaranteed high returns, show fake profits in an app, then block withdrawals or demand fees. Check that the firm is registered with SEBI and never move money because someone pressures you."
+ },
+ {
+  "q": "What is a lottery or prize scam?",
+  "keywords": [
+   "lottery",
+   "prize",
+   "won",
+   "winner",
+   "gift",
+   "reward",
+   "claim"
+  ],
+  "a": "You cannot win a contest you never entered. Messages saying 'you have won' and asking for a fee, tax or bank details are scams."
+ },
+ {
+  "q": "The electricity bill disconnection SMS: is it real?",
+  "keywords": [
+   "electricity",
+   "bill",
+   "disconnect",
+   "power",
+   "cut",
+   "sms",
+   "officer",
+   "call"
+  ],
+  "a": "It is a known scam. Power companies do not threaten same-day disconnection through personal mobile numbers or links. Check your bill on the official provider website or app."
+ },
+ {
+  "q": "Parcel or courier delivery scam?",
+  "keywords": [
+   "parcel",
+   "delivery",
+   "courier",
+   "india",
+   "post",
+   "fedex",
+   "dhl",
+   "re-delivery",
+   "fee",
+   "customs"
+  ],
+  "a": "Messages asking for a small re-delivery or customs fee through a link are scams. Track the parcel on the courier's official website or app using the tracking number you were given."
+ },
+ {
+  "q": "What is a digital arrest scam?",
+  "keywords": [
+   "digital",
+   "arrest",
+   "police",
+   "cbi",
+   "customs",
+   "video",
+   "call",
+   "arrest",
+   "warrant",
+   "fedex",
+   "drugs"
+  ],
+  "a": "No Indian agency arrests anyone over a video call or asks for money to 'clear' a case. It is a scam. Cut the call, do not transfer money, and report on 1930."
+ },
+ {
+  "q": "How do QR code scams work?",
+  "keywords": [
+   "qr",
+   "code",
+   "scan",
+   "payment",
+   "scam",
+   "olx",
+   "buyer"
+  ],
+  "a": "Scanning a QR code or approving a request only sends money out. A genuine buyer never needs you to scan or enter a PIN to receive payment."
+ },
+ {
+  "q": "Fake customer care numbers",
+  "keywords": [
+   "customer",
+   "care",
+   "number",
+   "google",
+   "search",
+   "helpline",
+   "fake",
+   "support",
+   "toll",
+   "free"
+  ],
+  "a": "Scammers post fake support numbers in search results and maps. Get the helpline from the company's official app, website or the back of your card, and never install screen-sharing apps like AnyDesk or TeamViewer on a caller's request."
+ },
+ {
+  "q": "What are remote access apps and why are they dangerous?",
+  "keywords": [
+   "anydesk",
+   "teamviewer",
+   "quicksupport",
+   "remote",
+   "access",
+   "screen",
+   "sharing",
+   "app",
+   "install"
+  ],
+  "a": "Scammers ask you to install AnyDesk, TeamViewer or similar so they can see your screen and OTPs and move money. Never install them for someone who called you; uninstall and call your bank if you already did."
+ },
+ {
+  "q": "Fake loan apps",
+  "keywords": [
+   "loan",
+   "app",
+   "instant",
+   "loan",
+   "harassment",
+   "apk",
+   "contacts",
+   "blackmail"
+  ],
+  "a": "Illegal loan apps ask for access to your contacts and photos, charge huge fees and threaten you. Only borrow from RBI-registered lenders, never install APK files from links, and report harassment on 1930."
+ },
+ {
+  "q": "What is sextortion or blackmail?",
+  "keywords": [
+   "sextortion",
+   "blackmail",
+   "video",
+   "call",
+   "nude",
+   "photos",
+   "threaten",
+   "leak"
+  ],
+  "a": "Do not pay. Stop replying, save the evidence, block the account, and report on 1930 and cybercrime.gov.in. Paying usually leads to more demands."
+ },
+ {
+  "q": "WhatsApp scams (hi mum, wrong number, group links)",
+  "keywords": [
+   "whatsapp",
+   "scam",
+   "hi",
+   "mum",
+   "wrong",
+   "number",
+   "group",
+   "link",
+   "verification"
+  ],
+  "a": "Be wary of messages from unknown numbers asking for money, 'verification' codes or to click links. Never share your WhatsApp six-digit code, and call the person on their known number before sending money."
+ },
+ {
+  "q": "How do I create a strong password?",
+  "keywords": [
+   "strong",
+   "password",
+   "create",
+   "secure",
+   "manager",
+   "passphrase"
+  ],
+  "a": "Use a long passphrase (14+ characters) that is unique per account, and store them in a password manager. Never reuse your email or bank password elsewhere."
+ },
+ {
+  "q": "What is two-factor authentication (2FA)?",
+  "keywords": [
+   "2fa",
+   "two",
+   "factor",
+   "authentication",
+   "mfa",
+   "authenticator"
+  ],
+  "a": "2FA asks for a second proof (an app code or key) besides your password. Turn it on for email, banking and social accounts, using an authenticator app rather than SMS where possible."
+ },
+ {
+  "q": "Is public Wi-Fi safe?",
+  "keywords": [
+   "public",
+   "wifi",
+   "safe",
+   "hotspot",
+   "airport",
+   "cafe"
+  ],
+  "a": "Avoid banking or logging in to sensitive accounts on public Wi-Fi. Use your mobile data or a trusted VPN, and make sure sites use HTTPS."
+ },
+ {
+  "q": "My social media or email account was hacked",
+  "keywords": [
+   "hacked",
+   "account",
+   "social",
+   "media",
+   "instagram",
+   "facebook",
+   "email",
+   "recover",
+   "compromised"
+  ],
+  "a": "Use the platform's official recovery page, change the password, log out all devices, turn on 2FA and warn your contacts not to click links sent from your account."
+ },
+ {
+  "q": "What does the risk score mean?",
+  "keywords": [
+   "risk",
+   "score",
+   "meaning",
+   "levels",
+   "dangerous",
+   "suspicious",
+   "safe",
+   "0-100"
+  ],
+  "a": "0-34 is Likely safe, 35-69 is Suspicious (be careful), and 70-100 is Dangerous (do not use). The score is the sum of points from each check, capped at 100."
+ },
+ {
+  "q": "How accurate is WebShield?",
+  "keywords": [
+   "accuracy",
+   "accurate",
+   "reliable",
+   "false",
+   "positive",
+   "negative",
+   "wrong",
+   "trust"
+  ],
+  "a": "The ML model reaches very high accuracy on the PhiUSIIL dataset, but no tool is perfect. New or targeted scams can be missed and some legitimate sites can be flagged, so treat the result as strong guidance, not a guarantee."
+ },
+ {
+  "q": "Why is a site on vercel.app or netlify.app flagged?",
+  "keywords": [
+   "vercel",
+   "netlify",
+   "github.io",
+   "free",
+   "hosting",
+   "subdomain",
+   "flagged",
+   "student",
+   "project"
+  ],
+  "a": "Anyone can publish a site on free platforms in minutes, so scammers use them too. WebShield adds a small risk for free-hosting subdomains and treats each subdomain as its own site. A genuine student project can still score Suspicious."
+ },
+ {
+  "q": "What is typosquatting?",
+  "keywords": [
+   "typosquatting",
+   "lookalike",
+   "domain",
+   "misspelled",
+   "brand",
+   "paypa1",
+   "amaz0n"
+  ],
+  "a": "It means registering a name that looks like a real brand, such as paypa1.com or amaz0n.in. WebShield measures how close a domain is to well-known brands."
+ },
+ {
+  "q": "Why does domain age matter?",
+  "keywords": [
+   "domain",
+   "age",
+   "new",
+   "registered",
+   "whois",
+   "days",
+   "old"
+  ],
+  "a": "Most scam sites are only days or weeks old. Established companies usually own domains for years, so a very new domain is a warning sign."
+ },
+ {
+  "q": "What does the redirect check do?",
+  "keywords": [
+   "redirect",
+   "shortener",
+   "bit.ly",
+   "tinyurl",
+   "where",
+   "does",
+   "link",
+   "go"
+  ],
+  "a": "WebShield follows every redirect to see where a link really lands, since shortened or tracking links can hide a dangerous destination."
+ },
+ {
+  "q": "Does WebShield store my scans?",
+  "keywords": [
+   "privacy",
+   "data",
+   "stored",
+   "scans",
+   "history",
+   "logs",
+   "personal"
+  ],
+  "a": "The server keeps a small log of scanned URLs and verdicts (no personal details) for the Recent scans page. Your settings and last scan stay in your browser, and you can clear them in Settings."
+ },
+ {
+  "q": "How do I report a scam website here?",
+  "keywords": [
+   "report",
+   "scam",
+   "submit",
+   "website",
+   "webshield",
+   "community",
+   "report"
+  ],
+  "a": "Open Report a scam, enter the link, choose a category and add a description or proof link. Reports are reviewed, and verified ones add points to that site's risk score."
+ },
+ {
+  "q": "What can ShieldSense help with?",
+  "keywords": [
+   "shieldsense",
+   "assistant",
+   "what",
+   "can",
+   "you",
+   "do",
+   "help",
+   "abilities",
+   "who",
+   "are",
+   "you"
+  ],
+  "a": "I can scan a link you paste and explain the result, explain scams and warning signs, tell you what to do after a scam, and answer general safety questions. With an AI key configured I can also answer questions on other topics."
+ },
+ {
+  "q": "What is an APK scam?",
+  "keywords": [
+   "apk",
+   "malware",
+   "app",
+   "install",
+   "android",
+   "fake",
+   "app"
+  ],
+  "a": "Installing an APK sent through WhatsApp or SMS can give scammers access to your messages and banking. Install apps only from the Play Store, and disable 'install unknown apps'."
+ },
+ {
+  "q": "SIM swap fraud",
+  "keywords": [
+   "sim",
+   "swap",
+   "fraud",
+   "mobile",
+   "number",
+   "duplicate",
+   "sim",
+   "network",
+   "lost"
+  ],
+  "a": "If your phone suddenly loses network for no reason, call your operator at once. Scammers can clone your number to receive OTPs. Contact your bank and change important passwords."
+ },
+ {
+  "q": "OLX and marketplace scams",
+  "keywords": [
+   "olx",
+   "marketplace",
+   "buyer",
+   "seller",
+   "advance",
+   "payment",
+   "army",
+   "officer"
+  ],
+  "a": "Be wary of buyers who pay by sending a QR code or 'collect request', and sellers who want advance payment, especially 'army officers' who cannot meet. Meet in person and pay after inspecting the item."
+ },
+ {
+  "q": "How can I verify a company's website?",
+  "keywords": [
+   "verify",
+   "company",
+   "legit",
+   "website",
+   "whois",
+   "reviews",
+   "gst",
+   "registered"
+  ],
+  "a": "Check the domain age, official contact details and address, GST or registration numbers, reviews on independent sites, and whether the same link appears on the company's verified social profiles."
+ },
+ {
+  "q": "How do I freeze my bank card or UPI?",
+  "keywords": [
+   "block",
+   "card",
+   "freeze",
+   "upi",
+   "bank",
+   "lost",
+   "stolen",
+   "deactivate"
+  ],
+  "a": "Call your bank's 24x7 helpline from the number on your card or official app, ask them to block the card and UPI, and note the complaint number."
+ },
+ {
+  "q": "Email spoofing and fake emails",
+  "keywords": [
+   "email",
+   "spoof",
+   "fake",
+   "sender",
+   "attachment",
+   "invoice"
+  ],
+  "a": "Check the real sender address, not just the display name, and be wary of unexpected invoices, attachments or urgent requests. Open the company's site yourself rather than clicking links."
+ },
+ {
+  "q": "Deepfake calls and voice cloning",
+  "keywords": [
+   "deepfake",
+   "voice",
+   "clone",
+   "ai",
+   "video",
+   "call",
+   "relative",
+   "emergency"
+  ],
+  "a": "Scammers can clone voices and faces. If a relative calls urgently asking for money, hang up and call them back on their known number, or ask a question only they could answer."
+ },
+ {
+  "q": "What is WebShield AI?",
+  "keywords": [
+   "about",
+   "webshield",
+   "project",
+   "website",
+   "purpose",
+   "what",
+   "does",
+   "tool",
+   "do",
+   "overview"
+  ],
+  "a": "WebShield AI checks whether a link or website is fake, phishing or unsafe. Paste a link on the Home page and in a few seconds you get a 0-100 risk score, a clear verdict, every reason in plain words, a profile of what the site is and what it asks for, and a downloadable report. ShieldSense, the assistant, can explain the result and answer safety questions."
+ },
+ {
+  "q": "How does WebShield scan a link?",
+  "keywords": [
+   "how",
+   "work",
+   "scan",
+   "process",
+   "checks",
+   "steps",
+   "works",
+   "technology"
+  ],
+  "a": "It runs 9 checks at once: the AI model, Google Safe Browsing and VirusTotal, SSL certificate, domain age, brand impersonation, URL tricks, live page analysis (it safely opens the page), redirects, and verified community reports. The points are added up into a 0-100 risk score."
+ },
+ {
+  "q": "What do the verdicts Safe, Suspicious and Dangerous mean?",
+  "keywords": [
+   "verdict",
+   "safe",
+   "suspicious",
+   "dangerous",
+   "score",
+   "meaning",
+   "risk",
+   "level",
+   "low",
+   "medium",
+   "high"
+  ],
+  "a": "Safe (low risk): no major warning signs were found. Suspicious (medium): some warning signs, so avoid entering any details. Dangerous (high): strong signs of phishing or a scam, do not open it. 'Not verified' means the page could not be opened, so the result is based on the address only."
+ },
+ {
+  "q": "What does 'Not verified' mean?",
+  "keywords": [
+   "not",
+   "verified",
+   "unreadable",
+   "unreachable",
+   "page",
+   "could",
+   "not",
+   "open",
+   "blocked"
+  ],
+  "a": "WebShield could not open the page (it may be down, blocking scanners, or not exist), so it judged only the address, domain and reputation. That is not a safety guarantee. Treat it with care and do not enter any details."
+ },
+ {
+  "q": "What is the Website profile?",
+  "keywords": [
+   "website",
+   "profile",
+   "type",
+   "what",
+   "kind",
+   "site",
+   "asks",
+   "for",
+   "server",
+   "ip",
+   "trackers",
+   "technologies",
+   "cookies"
+  ],
+  "a": "After a scan, the Website profile card shows what kind of site it is (shop, bank, news, piracy, gambling...), what it asks for (passwords, OTP, card or ID details), where its forms send your data, the server IP, HTTPS status, technologies, trackers, ad networks and cookies."
+ },
+ {
+  "q": "How accurate is WebShield?",
+  "keywords": [
+   "accurate",
+   "accuracy",
+   "reliable",
+   "trust",
+   "correct",
+   "false",
+   "positive",
+   "percent"
+  ],
+  "a": "The AI model was trained on about 235,000 real phishing and legitimate URLs, and it is combined with threat databases and live page checks. No scanner is 100% accurate: new scam sites can look clean for a few hours, and a few safe sites can look suspicious. Use the result as guidance and always verify before paying or logging in."
+ },
+ {
+  "q": "Is WebShield free?",
+  "keywords": [
+   "free",
+   "cost",
+   "price",
+   "paid",
+   "subscription",
+   "charge"
+  ],
+  "a": "Yes, scanning links and using ShieldSense is free. You can use it without signing in; the site only asks you to sign in after every 3 scans, and you can skip it."
+ },
+ {
+  "q": "Do I need to sign in to use WebShield?",
+  "keywords": [
+   "sign",
+   "login",
+   "account",
+   "required",
+   "need",
+   "google"
+  ],
+  "a": "No. You can scan without signing in. After every 3 scans WebShield politely asks you to sign in with Google so your history is saved to your account, but you can choose 'Not now, continue scanning'."
+ },
+ {
+  "q": "How does Google sign-in work?",
+  "keywords": [
+   "google",
+   "sign",
+   "login",
+   "oauth",
+   "continue",
+   "account",
+   "gmail"
+  ],
+  "a": "Click Continue with Google and pick your account. WebShield only receives your name, email and profile photo, and never your Google password. After signing in you get a Profile page and your scan history is saved to your account."
+ },
+ {
+  "q": "What is on the Profile page?",
+  "keywords": [
+   "profile",
+   "page",
+   "account",
+   "avatar",
+   "stats",
+   "my"
+  ],
+  "a": "Your Profile (after sign-in) shows your name, email and photo, how many links you checked, how many were safe, suspicious or dangerous, your recent scans, and shortcuts to history, feedback and settings. You can also sign out or clear your saved data there."
+ },
+ {
+  "q": "Where is my scan history?",
+  "keywords": [
+   "history",
+   "saved",
+   "past",
+   "scans",
+   "recent",
+   "where",
+   "find",
+   "delete",
+   "clear"
+  ],
+  "a": "Open Scan history from the menu. Your scans are saved in your browser, and in your account if you are signed in. You can filter by Dangerous, Suspicious or Safe, rescan a link, delete one scan, or clear everything."
+ },
+ {
+  "q": "How do I report a scam website?",
+  "keywords": [
+   "report",
+   "scam",
+   "website",
+   "submit",
+   "page",
+   "category",
+   "proof"
+  ],
+  "a": "Open Report a scam, paste the link, choose a category (phishing, fake store, investment, job, malware) and add a short description or proof link. The team reviews it, and only verified reports add to that website's risk score."
+ },
+ {
+  "q": "How do I send feedback?",
+  "keywords": [
+   "feedback",
+   "suggestion",
+   "idea",
+   "bug",
+   "problem",
+   "contact",
+   "support",
+   "message"
+  ],
+  "a": "Open Feedback from the menu or footer, pick a type (idea, bug, wrong result, praise), give a 1-5 rating and write your message. If you are signed in your name and email are filled in for you. The admin team reads every message."
+ },
+ {
+  "q": "What is the Admin dashboard?",
+  "keywords": [
+   "admin",
+   "dashboard",
+   "administrator",
+   "panel",
+   "manage"
+  ],
+  "a": "The Admin dashboard is a private page for the site owner at /admin. It shows live numbers for scans, users, feedback and reports, charts of dangerous and safe scans, a scan log, a feedback inbox, scam-report moderation, the user list, system status and CSV export. It needs the admin email and password set on the server."
+ },
+ {
+  "q": "How do I change theme, font or text size?",
+  "keywords": [
+   "theme",
+   "dark",
+   "light",
+   "font",
+   "size",
+   "text",
+   "settings",
+   "change",
+   "appearance"
+  ],
+  "a": "Open the menu (top-left) to switch Light, Dark or Auto theme quickly. For font style, text size, reduced motion and privacy options open Settings. Your choices are saved in your browser."
+ },
+ {
+  "q": "What is ShieldSense?",
+  "keywords": [
+   "shieldsense",
+   "assistant",
+   "chatbot",
+   "ai",
+   "ask",
+   "who"
+  ],
+  "a": "ShieldSense is the AI safety assistant inside WebShield. Ask it about a suspicious message or website, paste a link and it will scan it, or ask what to do after a scam. With a Gemini API key it can answer any question; otherwise it answers from the built-in safety knowledge base."
+ },
+ {
+  "q": "Can ShieldSense scan a link for me?",
+  "keywords": [
+   "chat",
+   "scan",
+   "link",
+   "paste",
+   "assistant",
+   "check"
+  ],
+  "a": "Yes. Paste any link into the ShieldSense chat and it scans the link, then explains the verdict and the reasons and what to do next. It can also open the full report."
+ },
+ {
+  "q": "Does WebShield store my passwords or personal data?",
+  "keywords": [
+   "privacy",
+   "data",
+   "store",
+   "personal",
+   "password",
+   "safe",
+   "secure",
+   "collect"
+  ],
+  "a": "No. WebShield never asks for passwords of other websites. A scan sends only the link to the server. If you sign in, only your name, email and photo are kept. Never type real passwords, OTPs or card numbers into any scanner or chatbot."
+ },
+ {
+  "q": "What technology is WebShield built with?",
+  "keywords": [
+   "tech",
+   "stack",
+   "built",
+   "react",
+   "node",
+   "express",
+   "mongodb",
+   "python",
+   "vercel",
+   "render"
+  ],
+  "a": "The frontend is React with Vite and Tailwind (hosted on Vercel). The backend is Node.js with Express (hosted on Render) with optional MongoDB. The AI model is a Python FastAPI service using scikit-learn. Google sign-in uses Google Identity and the assistant can use Google Gemini."
+ },
+ {
+  "q": "How is the AI model trained?",
+  "keywords": [
+   "model",
+   "training",
+   "dataset",
+   "phiusiil",
+   "machine",
+   "learning",
+   "logistic",
+   "regression",
+   "tfidf",
+   "features"
+  ],
+  "a": "The model uses TF-IDF text features plus 23 URL features with Logistic Regression, trained on the PhiUSIIL phishing URL dataset (about 235,000 URLs). It looks at patterns like lookalike names, long or odd addresses, many subdomains and suspicious words."
+ },
+ {
+  "q": "Why does a big website show as suspicious?",
+  "keywords": [
+   "false",
+   "positive",
+   "wrong",
+   "result",
+   "safe",
+   "site",
+   "flagged",
+   "suspicious",
+   "legitimate"
+  ],
+  "a": "Sometimes a legitimate site triggers warning signs, such as a very new domain, hidden tracking, redirects or a login form on another domain. Read the reasons in the result. If you think it is wrong, use Feedback and choose 'Wrong result' so the team can improve it."
+ },
+ {
+  "q": "Why does a scam site show as safe?",
+  "keywords": [
+   "false",
+   "negative",
+   "scam",
+   "shows",
+   "safe",
+   "missed",
+   "not",
+   "detected",
+   "new"
+  ],
+  "a": "Very new scam sites can look clean for a few hours before blacklists and domain-age checks catch up. 'Safe' only means no warning signs were found. Do not enter OTPs, PINs or card details on any site you reached from a message. Report it using Report a scam."
+ },
+ {
+  "q": "Can WebShield scan any URL?",
+  "keywords": [
+   "scan",
+   "any",
+   "url",
+   "link",
+   "private",
+   "localhost",
+   "internal",
+   "ip",
+   "limits"
+  ],
+  "a": "It scans public websites. For safety it will not scan private or internal addresses such as localhost or local network IPs. Very busy periods may rate-limit scans, so wait a minute and try again."
+ },
+ {
+  "q": "How do I download the scan report?",
+  "keywords": [
+   "download",
+   "report",
+   "pdf",
+   "html",
+   "json",
+   "print",
+   "save",
+   "export"
+  ],
+  "a": "After a scan, use the Your scan report card: Open full report (then Print / Save as PDF), Download HTML, or Download JSON."
+ },
+ {
+  "q": "What should I do if a website asks for my OTP or PIN?",
+  "keywords": [
+   "website",
+   "asks",
+   "otp",
+   "pin",
+   "cvv",
+   "password",
+   "never",
+   "share",
+   "bank"
+  ],
+  "a": "Stop. No genuine bank, government office or shop asks you to share an OTP, UPI PIN or CVV, and you never need a PIN to receive money. Close the page, do not enter anything, and run the link through WebShield. If you already shared it, call your bank and dial 1930 immediately."
+ },
+ {
+  "q": "Does WebShield work on mobile?",
+  "keywords": [
+   "mobile",
+   "phone",
+   "android",
+   "iphone",
+   "responsive",
+   "app"
+  ],
+  "a": "Yes. WebShield works in any phone browser. The menu button in the top-left shows all pages on mobile, and you can use the page chips under the header."
+ },
+ {
+  "q": "How do I deploy WebShield?",
+  "keywords": [
+   "deploy",
+   "hosting",
+   "vercel",
+   "render",
+   "github",
+   "publish",
+   "host"
+  ],
+  "a": "Push the project to GitHub. Deploy the frontend folder to Vercel and set VITE_API_URL to your backend address. Deploy the backend folder to Render, set CORS_ORIGINS to your Vercel address, and add ADMIN_EMAIL, ADMIN_PASSWORD, AUTH_SECRET and optionally MONGO_URI, GOOGLE_CLIENT_ID and GEMINI_API_KEY. DEPLOY.md in the project has step-by-step instructions."
+ },
+ {
+  "q": "Why is the first scan slow sometimes?",
+  "keywords": [
+   "slow",
+   "loading",
+   "first",
+   "time",
+   "render",
+   "sleeping",
+   "cold",
+   "start",
+   "wait"
+  ],
+  "a": "On free hosting the server can go to sleep when nobody uses it, so the first request may take up to a minute to wake it. After that scans take a few seconds."
+ },
+ {
+  "q": "How do I contact the team?",
+  "keywords": [
+   "contact",
+   "team",
+   "support",
+   "help",
+   "email",
+   "reach"
+  ],
+  "a": "Use the Feedback page to message the team. For urgent scam losses call 1930 and report at cybercrime.gov.in."
+ }
+]
