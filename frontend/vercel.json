@@ -1,3 +1,6 @@
 {
-  "rewrites": [{ "source": "/((?!assets/).*)", "destination": "/index.html" }]
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "https://webshield-ai-2026.onrender.com/api/:path*" },
+    { "source": "/((?!assets/|api/).*)", "destination": "/index.html" }
+  ]
 }

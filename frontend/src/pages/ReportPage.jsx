@@ -11,17 +11,36 @@ const CATEGORIES = [
 ];
 const LABEL = Object.fromEntries(CATEGORIES);
 const EMPTY = { url: '', category: 'phishing', targetedBrand: '', description: '', proofUrl: '' };
+const EMPTY_RECENT = { reports: [], stats: null };
+
+// Always return a safe shape, whatever the backend sends back.
+const normalizeRecent = (data) => ({
+  reports: Array.isArray(data?.reports) ? data.reports : [],
+  stats: data?.stats && typeof data.stats === 'object' ? data.stats : null
+});
+
+const formatDate = (value) => {
+  if (!value) return '';
+  const d = new Date(value);
+  return Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString();
+};
 
 export default function ReportPage() {
   const [form, setForm] = useState(EMPTY);
   const [sending, setSending] = useState(false);
   const [msg, setMsg] = useState(null);
-  const [recent, setRecent] = useState({ reports: [], stats: null });
+  const [recent, setRecent] = useState(EMPTY_RECENT);
 
-  const loadRecent = () => api('/reports/recent').then(setRecent).catch(() => {});
-  useEffect(() => { loadRecent(); }, []);
+  const loadRecent = () =>
+    api('/reports/recent')
+      .then((data) => setRecent(normalizeRecent(data)))
+      .catch(() => setRecent(EMPTY_RECENT));
 
-  const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
+  useEffect(() => {
+    loadRecent();
+  }, []);
+
+  const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
 
   const submit = async (e) => {
     e.preventDefault();
@@ -29,15 +48,18 @@ export default function ReportPage() {
     setMsg(null);
     try {
       const res = await api('/reports', { method: 'POST', body: form });
-      setMsg({ ok: true, text: res.message });
+      setMsg({ ok: true, text: res?.message || 'Report submitted. Thank you!' });
       setForm(EMPTY);
       loadRecent();
     } catch (err) {
-      setMsg({ ok: false, text: err.message });
+      setMsg({ ok: false, text: err?.message || 'Something went wrong. Please try again.' });
     } finally {
       setSending(false);
     }
   };
+
+  const reports = recent?.reports ?? [];
+  const stats = recent?.stats;
 
   return (
     <div className="grid gap-8 lg:grid-cols-5">
@@ -83,18 +105,20 @@ export default function ReportPage() {
       <aside className="lg:col-span-2">
         <div className="card p-6">
           <h2 className="font-semibold text-white">Recently verified scams</h2>
-          {recent.stats && (
-            <p className="mt-1 text-sm text-slate-500">{recent.stats.verified} verified of {recent.stats.total} reports received</p>
+          {stats && (
+            <p className="mt-1 text-sm text-slate-500">{stats.verified ?? 0} verified of {stats.total ?? 0} reports received</p>
           )}
-          {recent.reports.length === 0 ? (
+          {reports.length === 0 ? (
             <p className="mt-4 text-sm text-slate-500">No verified reports yet.</p>
           ) : (
             <ul className="mt-4 divide-y divide-line">
-              {recent.reports.map((r) => (
-                <li key={r.id} className="py-3">
-                  <p className="font-mono text-sm text-slate-200">{r.domain}</p>
+              {reports.map((r, i) => (
+                <li key={r?.id ?? i} className="py-3">
+                  <p className="font-mono text-sm text-slate-200">{r?.domain}</p>
                   <p className="text-xs text-slate-500">
-                    {LABEL[r.category] || r.category}{r.targetedBrand ? ` · pretends to be ${r.targetedBrand}` : ''} · {new Date(r.createdAt).toLocaleDateString()}
+                    {LABEL[r?.category] || r?.category}
+                    {r?.targetedBrand ? ` · pretends to be ${r.targetedBrand}` : ''}
+                    {formatDate(r?.createdAt) ? ` · ${formatDate(r.createdAt)}` : ''}
                   </p>
                 </li>
               ))}

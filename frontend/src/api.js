@@ -16,6 +16,16 @@ export async function api(path, { method = 'GET', body, token } = {}) {
   } catch {
     throw new Error('Cannot reach the WebShield server. Check your internet connection or try again later.');
   }
+
+  // Guard: if the server sent HTML (wrong API URL, SPA fallback, gateway error page),
+  // fail loudly instead of silently treating it as an empty response.
+  const type = res.headers.get('content-type') || '';
+  if (!type.includes('application/json')) {
+    const err = new Error(`Server returned an unexpected response (${res.status}). Check the API URL, or wait a minute if the server is waking up.`);
+    err.status = res.status;
+    throw err;
+  }
+
   const data = await res.json().catch(() => ({}));
   if (!res.ok || data.success === false) {
     const err = new Error(data.error || `Request failed (${res.status})`);
