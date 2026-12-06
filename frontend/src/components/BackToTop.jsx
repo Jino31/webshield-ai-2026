@@ -9,5 +9,5 @@ export default function BackToTop() {
   }, []);
   if (!show) return null;
   return <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="Back to top" title="Back to top"
-    className="no-print fixed bottom-24 right-6 z-40 grid h-10 w-10 place-items-center rounded-full border border-emerald-500/40 bg-panel text-emerald-400 shadow-lg transition hover:-translate-y-0.5 hover:bg-emerald-500 hover:text-on-accent">↑</button>;
+    className="no-print fixed bottom-6 left-5 z-40 grid h-10 w-10 place-items-center rounded-full border border-emerald-500/40 bg-panel text-emerald-400 shadow-lg transition hover:-translate-y-0.5 hover:bg-emerald-500 hover:text-on-accent">↑</button>;
 }

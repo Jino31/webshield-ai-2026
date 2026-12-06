@@ -20,7 +20,7 @@ export default function App() {
 
   // The admin console is a separate full-screen app: no public navbar or footer
   if (pathname.startsWith('/admin')) {
-    return (<><ScrollToTop /><AnimatedBackground /><div className="relative z-10"><AdminPage /></div></>);
+    return (<><ScrollToTop /><AnimatedBackground /><div className="relative z-10"><AdminPage /></div><FloatingAssistant /></>);
   }
 
   return (
