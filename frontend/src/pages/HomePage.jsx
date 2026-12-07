@@ -48,9 +48,6 @@ export default function HomePage() {
     <div className="space-y-24 pb-8">
       {/* ---------- Hero ---------- */}
       <section className="mx-auto max-w-3xl pt-10 text-center">
-        <p className="mb-4 inline-block rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300">
-          Free · No sign-up · Results in seconds
-        </p>
         <h1 className="text-4xl font-bold tracking-tight text-white sm:text-6xl">
           Check any link <span className="text-emerald-400">before</span> you click it
         </h1>
